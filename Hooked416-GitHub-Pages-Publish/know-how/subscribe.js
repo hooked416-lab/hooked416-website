@@ -7,7 +7,7 @@
     event.preventDefault();
     if (!form.reportValidity()) return;
     const coupon = input.value.trim().toUpperCase();
-    const subject = "Hooked416 Know-How subscription purchase";
+    const subject = "Hooked Know-How subscription purchase";
     const body = [
       "Hello Hooked416,",
       "",
