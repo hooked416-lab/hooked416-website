@@ -231,6 +231,10 @@
   {
     "text": "Did you know? Route 66 was established in 1926, but drivers had to wait until 1938 for the entire Chicago-to-Los Angeles highway to be paved.",
     "source": "https://home.nps.gov/articles/route-66-1926-1945.htm"
+  },
+  {
+    "text": "Did you know? The Citroën DS, introduced in 1955, used hydropneumatic suspension that let drivers raise or lower the car's ride height.",
+    "source": "https://www.media.stellantis.com/uk-en/citroen/press/the-history-of-citroen-comfort-episode-1-driving-comfort"
   }
 ];
   const dateFormatter = new Intl.DateTimeFormat('en-CA', {
