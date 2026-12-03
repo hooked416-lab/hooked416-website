@@ -235,6 +235,10 @@
   {
     "text": "Did you know? The Citroën DS, introduced in 1955, used hydropneumatic suspension that let drivers raise or lower the car's ride height.",
     "source": "https://www.media.stellantis.com/uk-en/citroen/press/the-history-of-citroen-comfort-episode-1-driving-comfort"
+  },
+  {
+    "text": "Did you know? Honda tested four-wheel steering in 1981 using a car built by joining the front halves of two first-generation Accords.",
+    "source": "https://global.honda/en/tech/serial/Honda_Super_Handling_part01/"
   }
 ];
   const dateFormatter = new Intl.DateTimeFormat('en-CA', {
