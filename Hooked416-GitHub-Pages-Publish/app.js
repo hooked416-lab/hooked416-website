@@ -239,6 +239,10 @@
   {
     "text": "Did you know? Honda tested four-wheel steering in 1981 using a car built by joining the front halves of two first-generation Accords.",
     "source": "https://global.honda/en/tech/serial/Honda_Super_Handling_part01/"
+  },
+  {
+    "text": "Did you know? Bosch and Mercedes-Benz introduced production anti-lock braking (ABS) on the S-Class in 1978, helping drivers steer while braking hard.",
+    "source": "https://www.bosch.com/stories/beginnings-of-abs/"
   }
 ];
   const dateFormatter = new Intl.DateTimeFormat('en-CA', {
