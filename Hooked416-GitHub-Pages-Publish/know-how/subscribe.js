@@ -16,6 +16,6 @@
       "",
       "Please confirm purchase arrangements, any eligible first-month discount, and account activation."
     ].join("\r\n");
-    window.location.href = "mailto:info@hooked416.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    window.location.href = "mailto:" + "info" + "@" + "hooked416" + ".com" + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
   });
 })();
