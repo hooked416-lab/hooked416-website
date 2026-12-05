@@ -453,3 +453,9 @@ document.querySelectorAll('[data-carousel]').forEach(carousel => {
 /* Contact details are assembled in the browser from data-u / data-d parts, so a
    complete email address never appears in the page source (anti-harvesting). */
 (function(){function h416Mail(){var els=document.querySelectorAll('.h416-mail');for(var i=0;i<els.length;i++){var el=els[i],u=el.getAttribute('data-u'),d=el.getAttribute('data-d');if(!u||!d){continue;}var addr=u+'@'+d;el.textContent=addr;if(el.tagName==='A'){el.setAttribute('href','mailto:'+addr);}}}if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',h416Mail);}else{h416Mail();}})();
+
+/* Know-How library counts in the sitewide card are filled from the Know-How
+   app's public stats endpoint (counts only), so the wording never goes stale
+   as the library grows. The numbers baked into the HTML are today's true
+   totals — on any fetch failure they simply stay. (2026-12-05) */
+(function(){var v=document.querySelectorAll('.kh-live-vehicles'),m=document.querySelectorAll('.kh-live-makes');if(!v.length&&!m.length){return;}fetch('https://hooked416-knowhow.hooked416.workers.dev/api/public-stats').then(function(r){return r.ok?r.json():null;}).then(function(d){if(!d){return;}var i;if(typeof d.handbook_entries==='number'){for(i=0;i<v.length;i++){v[i].textContent=String(d.handbook_entries);}}if(typeof d.makes==='number'){for(i=0;i<m.length;i++){m[i].textContent=String(d.makes);}}}).catch(function(){});})();
