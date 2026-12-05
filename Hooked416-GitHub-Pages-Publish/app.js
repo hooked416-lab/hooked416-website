@@ -243,6 +243,10 @@
   {
     "text": "Did you know? Bosch and Mercedes-Benz introduced production anti-lock braking (ABS) on the S-Class in 1978, helping drivers steer while braking hard.",
     "source": "https://www.bosch.com/stories/beginnings-of-abs/"
+  },
+  {
+    "text": "Did you know? A centerline was first painted on a Michigan road in 1911, giving drivers a visual guide to stay on their side of the road.",
+    "source": "https://mutcd-dr.fhwa.dot.gov/kno-history.htm"
   }
 ];
   const dateFormatter = new Intl.DateTimeFormat('en-CA', {
