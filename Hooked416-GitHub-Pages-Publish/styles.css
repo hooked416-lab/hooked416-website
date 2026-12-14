@@ -95,3 +95,17 @@
 @media(max-width:800px){.footer{padding-bottom:calc(160px + env(safe-area-inset-bottom))}}
 
 @media(min-width:1101px){.nav{flex:1;gap:0}.nav a{flex:1 1 0;text-align:center}}
+
+/* Ways to pay strip (footer, added 2026-12-13) */
+.pay-strip{margin-top:38px;border-top:1px solid #ffffff20;padding-top:26px}
+.pay-chips{display:flex;flex-wrap:wrap;gap:10px}
+.pay-chip{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #d9d9d9;border-radius:9px;padding:9px 15px;font-size:14px;font-weight:700;color:#171717;line-height:1;white-space:nowrap}
+.pay-chip small{font-size:11.5px;font-weight:600;color:#66665f}
+.pay-chip .mc{display:inline-flex;align-items:center}
+.pay-chip .mc i{width:15px;height:15px;border-radius:50%;background:#eb001b}
+.pay-chip .mc i+i{background:#f79e1b;margin-left:-6px;opacity:.92}
+.pay-visa{color:#1a1f71;font-style:italic;letter-spacing:.04em}
+.pay-amex{background:#2e77bc;border-color:#2e77bc;color:#fff;letter-spacing:.05em}
+.pay-paypal{color:#003087;font-style:italic}
+.pay-paypal span{color:#0079c1}
+.pay-afterpay{background:#b2fce4;border-color:#a5f2d8;color:#0b2b21}
