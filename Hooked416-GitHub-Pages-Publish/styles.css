@@ -109,3 +109,9 @@
 .pay-paypal{color:#003087;font-style:italic}
 .pay-paypal span{color:#0079c1}
 .pay-afterpay{background:#b2fce4;border-color:#a5f2d8;color:#0b2b21}
+
+/* Book a Tow header action (added 2026-12-15) — red button beside the call button, links to the live booking form. */
+.header-book{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 14px;background:var(--red);color:#fff;border:1px solid var(--red);border-radius:2px;font-size:15px;font-weight:700;line-height:1.3;white-space:nowrap;flex-shrink:0;margin-left:10px}
+.header-book:hover{background:var(--red-dark);border-color:var(--red-dark)}
+@media(max-width:800px){.header-book{font-size:14px;margin-left:0}}
+@media(max-width:450px){.header-book{font-size:12px;padding:9px 7px}.header-inner{gap:6px}}
