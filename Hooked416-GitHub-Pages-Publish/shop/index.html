@@ -8,7 +8,7 @@
 }
 
 
-.shopv3{background:var(--sv-bg);color:var(--sv-ink);font-family:var(--sv-body);font-size:17px;line-height:1.55}
+.shopv3{background:var(--sv-bg);color:var(--sv-ink);font-family:var(--sv-body);font-size:17px;line-height:1.55;overflow-x:hidden;overflow-x:clip}
 .shopv3 img{max-width:100%;height:auto;display:block}
 .shopv3 .wrap{width:min(1240px,calc(100% - 40px));margin:0 auto}
 .shopv3 .hazard{height:10px;background:repeating-linear-gradient(-45deg,var(--sv-red) 0 18px,#0e0e10 18px 36px)}
@@ -44,8 +44,8 @@
 .shopv3 .sec-head h2{font-family:var(--sv-display);font-weight:400;font-size:48px;line-height:1;margin:0;text-transform:uppercase;color:#fff}
 .shopv3 .sec-head p{margin:0;color:var(--sv-muted);font-size:15px;padding-bottom:5px}
 /* ---------- product cards ---------- */
-.shopv3 .shop-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
-.shopv3 .card{background:var(--sv-panel);border:1px solid var(--sv-line);border-top:5px solid var(--sv-red);display:flex;flex-direction:column}
+.shopv3 .shop-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.shopv3 .card{background:var(--sv-panel);border:1px solid var(--sv-line);border-top:5px solid var(--sv-red);display:flex;flex-direction:column;min-width:0}
 .shopv3 .stage{background:var(--sv-paper);padding:20px}
 .shopv3 .stage img{width:100%}
 .shopv3 .card-body{padding:24px 26px 28px;display:flex;flex-direction:column;flex:1}
@@ -62,14 +62,14 @@
 .shopv3 .buy{display:block;text-align:center;background:var(--sv-red);border:1px solid var(--sv-red);color:#fff;font-family:var(--sv-display);font-size:21px;letter-spacing:.07em;text-transform:uppercase;text-decoration:none;padding:14px 20px 12px}
 .shopv3 .buy:hover{background:var(--sv-reddark)}
 /* ---------- crew ---------- */
-.shopv3 .crew-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.shopv3 .crew{background:var(--sv-panel2);border:1px solid var(--sv-line);border-left:5px solid var(--sv-red);padding:20px 20px 18px}
+.shopv3 .crew-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.shopv3 .crew{background:var(--sv-panel2);border:1px solid var(--sv-line);border-left:5px solid var(--sv-red);padding:20px 20px 18px;min-width:0}
 .shopv3 .crew .nm{font-family:var(--sv-display);font-size:26px;color:#fff;text-transform:uppercase;line-height:1;margin:0 0 3px}
 .shopv3 .crew .role{font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--sv-redhi);margin:0 0 10px}
 .shopv3 .crew .q{margin:0;font-size:15.5px;color:#d8d5cc}
 /* ---------- how it works ---------- */
-.shopv3 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;list-style:none;margin:0;padding:0}
-.shopv3 .steps li{background:var(--sv-panel);border:1px solid var(--sv-line);padding:26px}
+.shopv3 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;list-style:none;margin:0;padding:0}
+.shopv3 .steps li{background:var(--sv-panel);border:1px solid var(--sv-line);padding:26px;min-width:0;display:block}
 .shopv3 .step-n{font-family:var(--sv-display);font-size:52px;line-height:1;color:var(--sv-red);margin-bottom:12px}
 .shopv3 .steps h3{font-family:var(--sv-display);font-weight:400;font-size:23px;letter-spacing:.03em;text-transform:uppercase;color:#fff;margin:0 0 7px}
 .shopv3 .steps p{margin:0;color:var(--sv-muted);font-size:15.5px}
@@ -85,9 +85,9 @@
 .shopv3 .legal{border-top:1px solid #1d1d21;margin-top:26px;padding:18px 0 30px;color:var(--sv-dim);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .shopv3 .legal b{color:#cfccc2}
 /* ---------- responsive ---------- */
-@media(max-width:900px){.crew-grid{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}}
+@media(max-width:900px){.shopv3 .crew-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.shopv3 .steps{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:800px){
-.shopv3 .shop-grid{grid-template-columns:1fr}
+.shopv3 .shop-grid{grid-template-columns:minmax(0,1fr)}
 .shopv3 .hero h1{font-size:52px}
 .shopv3 .footer .cols{grid-template-columns:1fr}
 }
@@ -101,7 +101,7 @@
 .shopv3 .call .num{font-size:22px;white-space:nowrap}
 .shopv3 .strip .wrap{font-size:16px}
 .shopv3 .sec-head h2{font-size:38px}
-.shopv3 .crew-grid{grid-template-columns:1fr}
+.shopv3 .crew-grid{grid-template-columns:minmax(0,1fr)}
 .shopv3 .section{padding:46px 0 4px}
 }
 
