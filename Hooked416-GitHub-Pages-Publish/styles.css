@@ -176,3 +176,21 @@
   .book-ad-mast{flex-direction:column;align-items:flex-start;gap:10px}
   .book-ad-h{font-size:34px}
 }
+
+/* Sweep fixes 2026-12-20 (fix-everything build) — additive only.
+   1) Section headings inside .detail-body / .application-form had margin-top:0
+      (global reset) at ~0.98 line-height, so they struck through the block
+      above. Give every non-first heading real clearance. */
+.detail-body>*+h2{margin-top:44px}
+.application-form h2{margin-top:36px}
+/* 2) Form pages laid out at 418px on 390px phones: grid items inside
+      .application-layout could not shrink below the file inputs' intrinsic
+      min-content (~370px in .resume-upload). Let the items shrink and cap
+      file inputs at the column width. */
+.application-layout>*{min-width:0}
+.application-field{min-width:0}
+.application-form input[type="file"]{max-width:100%}
+/* 3) Service photo grids: portrait photos were letterboxed by
+      object-fit:contain + max-height against a near-black background
+      (black pillar bars). Fill the cell like the landscape shots do. */
+.service-photo-grid img{object-fit:cover}
