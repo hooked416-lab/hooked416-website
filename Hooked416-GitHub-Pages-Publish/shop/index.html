@@ -115,6 +115,18 @@
 .shopv3 .tag-adult{background:var(--sv-red);color:#fff}
 .shopv3 .pickup-note{margin:16px 0 0;background:#26262c;border-left:5px solid var(--sv-red);padding:12px 14px;font-size:14.5px;line-height:1.5;color:#e8e5db}
 .shopv3 .pickup-note a{color:#fff;font-weight:700}
+.shopv3 .store-banner-wrap{padding-top:36px}
+.shopv3 .store-banner{display:flex;align-items:center;gap:22px;background:var(--sv-panel);border:2px solid var(--sv-red);padding:26px 28px}
+.shopv3 .store-banner-text{flex:1;min-width:0}
+.shopv3 .store-banner-title{font-family:var(--sv-display);font-weight:400;font-size:27px;line-height:1.05;letter-spacing:.03em;text-transform:uppercase;color:#fff;margin:0 0 6px}
+.shopv3 .store-banner p{margin:0;color:var(--sv-muted);font-size:15px;line-height:1.5}
+.shopv3 .store-banner p b{color:var(--sv-ink)}
+.shopv3 .store-banner .btn{white-space:nowrap}
+@media(max-width:640px){
+.shopv3 .store-banner{flex-direction:column;align-items:flex-start;padding:22px}
+.shopv3 .store-banner-title{font-size:24px}
+.shopv3 .store-banner .btn{white-space:normal}
+}
 </style></head><body><a href="#main" class="skip">Skip to content</a>
 <div class="weather-topbar"><aside id="daily-fact" class="fact-ticker" aria-label="Daily towing fact"><strong>HOOKED416 <span>FUN FACT</span></strong><div class="ticker-window" tabindex="0" aria-label="Fun fact ticker; pause to read"><div class="ticker-track"><a id="ticker-fact" data-fact-date="2026-10-30" href="https://corporate.ford.com/articles/history/the-model-t/">Did you know? Ford offered the Model T in colours including red, blue, green and grey during its production run.</a></div></div><button type="button" id="ticker-pause" aria-label="Pause scrolling fact">Pause</button></aside><aside class="local-weather" aria-label="Local weather" id="local-weather">
 <div class="weather-heading"><span>LOCAL WEATHER</span><strong id="weather-place">Richmond Hill</strong></div>
@@ -142,6 +154,14 @@
 </section>
 
 <div class="strip"><div class="wrap">Towing <span>|</span> Recoveries <span>|</span> Lockouts <span>|</span> Boosts <span>|</span> Tire Changes <span>|</span> Fuel Delivery</div></div>
+
+<div class="wrap store-banner-wrap"><div class="store-banner">
+  <div class="store-banner-text">
+    <p class="store-banner-title">Buying more than one thing?</p>
+    <p>Head to the full Hooked416 store — every item in <b>one cart, one checkout</b>. Books, clothing, hats, dog gear, stickers and yard stock, all in one place.</p>
+  </div>
+  <a class="btn" href="https://hooked416-shop.square.site">Shop the full store →</a>
+</div></div>
 
 
 <section class="section" id="gear"><div class="wrap">
