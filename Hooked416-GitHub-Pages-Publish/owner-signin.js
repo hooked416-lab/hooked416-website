@@ -10,7 +10,7 @@
 (function () {
   var LIB = 'https://cold-start-book-library.hooked416.workers.dev';
   var CSS = '\
-.os-backdrop{position:fixed;inset:0;background:rgba(10,10,10,.62);z-index:200;display:flex;align-items:flex-end;justify-content:center}\
+.os-backdrop{position:fixed;inset:0;background:rgba(10,10,10,.62);z-index:10000;display:flex;align-items:flex-end;justify-content:center}\
 .os-sheet{background:#f5f4ef;color:#171717;width:100%;max-width:430px;border-radius:14px 14px 0 0;padding:24px 22px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -8px 40px rgba(0,0,0,.45);font-family:Arial,sans-serif;text-align:left}\
 .os-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}\
 .os-sheet h2{font-family:"Arial Narrow",Impact,sans-serif;font-size:30px;text-transform:uppercase;line-height:1;letter-spacing:-.01em;margin:0;font-weight:700}\
