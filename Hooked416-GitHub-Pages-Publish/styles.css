@@ -102,7 +102,7 @@
    card in the site's own form styling (paper card, red button),
    opened over the page by bug-report.js. */
 .footer-bottom .bug-link{text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
-.bug-overlay{position:fixed;inset:0;background:rgba(18,18,18,.62);z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.bug-overlay{position:fixed;inset:0;background:rgba(18,18,18,.62);z-index:10000;display:flex;align-items:flex-end;justify-content:center}
 .bug-overlay[hidden]{display:none}
 @media(min-width:700px){.bug-overlay{align-items:center}}
 .bug-card{background:#f5f4ef;color:var(--ink);width:100%;max-width:520px;max-height:92vh;overflow-y:auto;padding:28px 26px 24px;border-radius:2px}
