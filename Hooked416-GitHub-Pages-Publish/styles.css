@@ -118,3 +118,41 @@
 .bug-card .button{width:100%;margin-top:18px}
 .bug-close{display:block;margin:12px auto 0;background:none;border:0;border-bottom:1px solid;padding:2px 0;font-size:12.5px;font-weight:700;color:var(--muted);cursor:pointer}
 .bug-hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none}
+
+/* ===== Book ad — homepage (live Dec 20, 2026) ===== */
+.book-ad{background:#fff;padding:84px 0}
+.book-ad-panel{background:var(--paper);border:2px solid var(--ink);box-shadow:12px 12px 0 var(--red);padding:34px 38px 30px}
+.book-ad-mast{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:28px}
+.book-ad-publabel{display:block;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin-bottom:4px}
+.book-ad-wordmark{font-family:var(--display);font-size:27px;line-height:1;text-transform:uppercase;letter-spacing:.02em;color:var(--ink)}
+.book-ad-onsale{font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);background:#fff;border:1.5px solid var(--ink);padding:7px 11px;white-space:nowrap}
+.book-ad-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+.book-ad-eyebrow{color:var(--ink)}
+.book-ad-h{font-family:var(--display);font-size:clamp(36px,4.4vw,58px);line-height:1.02;margin:0 0 16px;color:var(--ink)}
+.book-ad-h .r{color:var(--red)}
+.book-ad-sub{font-size:17px;line-height:1.55;color:#333;max-width:52ch;margin:0}
+.book-ad-price{font-size:19px;margin:20px 0 4px;color:var(--ink)}
+.book-ad-price strong{color:var(--red)}
+.book-ad-paper{color:var(--muted);font-size:15px;margin:0 0 24px}
+.book-ad-fine{margin:18px 0 0;font-size:12.5px;color:var(--muted)}
+.book-ad-covers{position:relative;height:330px}
+.book-ad-covers .bk{position:absolute;width:35.5%;aspect-ratio:448/581;object-fit:cover;border:3px solid #fff;border-radius:2px;box-shadow:0 14px 28px rgba(0,0,0,.28)}
+.book-ad-covers .bk1{left:0;top:26px;transform:rotate(-7deg);z-index:1}
+.book-ad-covers .bk2{left:21.5%;top:2px;transform:rotate(-2.5deg);z-index:2}
+.book-ad-covers .bk3{left:43%;top:14px;transform:rotate(2.5deg);z-index:3}
+.book-ad-covers .bk4{left:64.5%;top:34px;transform:rotate(7deg);z-index:4}
+@media (max-width:900px){
+  .book-ad-grid{grid-template-columns:1fr}
+  .book-ad-covers{position:static;height:auto;display:flex;gap:10px;margin-top:6px}
+  .book-ad-covers .bk{position:static;width:25%;flex:1}
+  .book-ad-covers .bk1{transform:rotate(-4deg)}
+  .book-ad-covers .bk2{transform:rotate(-1.5deg)}
+  .book-ad-covers .bk3{transform:rotate(1.5deg)}
+  .book-ad-covers .bk4{transform:rotate(4deg)}
+}
+@media (max-width:560px){
+  .book-ad{padding:52px 0}
+  .book-ad-panel{padding:24px 20px 22px;box-shadow:8px 8px 0 var(--red)}
+  .book-ad-mast{flex-direction:column;align-items:flex-start;gap:10px}
+  .book-ad-h{font-size:34px}
+}
