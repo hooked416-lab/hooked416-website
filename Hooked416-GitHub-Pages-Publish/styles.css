@@ -96,22 +96,25 @@
 
 @media(min-width:1101px){.nav{flex:1;gap:0}.nav a{flex:1 1 0;text-align:center}}
 
-/* Ways to pay strip (footer, added 2026-12-13) */
-.pay-strip{margin-top:38px;border-top:1px solid #ffffff20;padding-top:26px}
-.pay-chips{display:flex;flex-wrap:wrap;gap:10px}
-.pay-chip{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #d9d9d9;border-radius:9px;padding:9px 15px;font-size:14px;font-weight:700;color:#171717;line-height:1;white-space:nowrap}
-.pay-chip small{font-size:11.5px;font-weight:600;color:#66665f}
-.pay-chip .mc{display:inline-flex;align-items:center}
-.pay-chip .mc i{width:15px;height:15px;border-radius:50%;background:#eb001b}
-.pay-chip .mc i+i{background:#f79e1b;margin-left:-6px;opacity:.92}
-.pay-visa{color:#1a1f71;font-style:italic;letter-spacing:.04em}
-.pay-amex{background:#2e77bc;border-color:#2e77bc;color:#fff;letter-spacing:.05em}
-.pay-paypal{color:#003087;font-style:italic}
-.pay-paypal span{color:#0079c1}
-.pay-afterpay{background:#b2fce4;border-color:#a5f2d8;color:#0b2b21}
-
-/* Book a Tow header action (added 2026-12-15) — red button beside the call button, links to the live booking form. */
-.header-book{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 14px;background:var(--red);color:#fff;border:1px solid var(--red);border-radius:2px;font-size:15px;font-weight:700;line-height:1.3;white-space:nowrap;flex-shrink:0;margin-left:10px}
-.header-book:hover{background:var(--red-dark);border-color:var(--red-dark)}
-@media(max-width:800px){.header-book{font-size:14px;margin-left:0}}
-@media(max-width:450px){.header-book{font-size:12px;padding:9px 7px}.header-inner{gap:6px}}
+/* "Something wrong on this page?" footer report (Mike, 2026-12-20):
+   the link keeps the footer-bottom's own style — underlined, same
+   size, no button look, no floating widget. The form is a centred
+   card in the site's own form styling (paper card, red button),
+   opened over the page by bug-report.js. */
+.footer-bottom .bug-link{text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
+.bug-overlay{position:fixed;inset:0;background:rgba(18,18,18,.62);z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.bug-overlay[hidden]{display:none}
+@media(min-width:700px){.bug-overlay{align-items:center}}
+.bug-card{background:#f5f4ef;color:var(--ink);width:100%;max-width:520px;max-height:92vh;overflow-y:auto;padding:28px 26px 24px;border-radius:2px}
+.bug-card h3{font-size:23px;margin-bottom:8px}
+.bug-card .bug-intro{font-size:13.5px;color:var(--muted);line-height:1.55}
+.bug-field{display:flex;flex-direction:column;gap:6px;margin-top:17px}
+.bug-field label{font-size:12px;font-weight:700}
+.bug-field textarea,.bug-field input{width:100%;min-height:46px;padding:11px 12px;background:#fff;color:var(--ink);border:1px solid #c9c8c2;border-radius:2px;font-size:16px;line-height:1.4}
+.bug-field textarea{min-height:96px;resize:vertical}
+.bug-field textarea:focus,.bug-field input:focus{outline:2px solid var(--red);outline-offset:1px}
+.bug-attach{font-size:11.5px;color:var(--muted);line-height:1.6;margin-top:15px}
+.bug-error{font-size:13px;color:var(--red-dark);font-weight:700;margin-top:14px}
+.bug-card .button{width:100%;margin-top:18px}
+.bug-close{display:block;margin:12px auto 0;background:none;border:0;border-bottom:1px solid;padding:2px 0;font-size:12.5px;font-weight:700;color:var(--muted);cursor:pointer}
+.bug-hp{position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden}
