@@ -20,7 +20,7 @@
 // Control Centre returns there (dest=hq).
 // ============================================================
 (function () {
-  var LIB = 'https://cold-start-book-library.hooked416.workers.dev';
+  var LIB = 'https://library.coldstartsupply.ca';
   var css = '.os-backdrop{position:fixed;inset:0;background:rgba(10,14,12,.62);z-index:10000;display:flex;align-items:flex-end;justify-content:center}' +
     '.os-backdrop[hidden]{display:none}' +
     '.os-sheet{background:#101211;color:#f2f2ee;width:100%;max-width:430px;border-radius:14px 14px 0 0;padding:24px 22px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -8px 40px rgba(0,0,0,.5);font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;text-align:left}' +
