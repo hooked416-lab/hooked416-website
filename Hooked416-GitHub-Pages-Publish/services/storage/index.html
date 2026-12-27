@@ -39,7 +39,7 @@
     var phone = document.getElementById('h416v-phone').value.trim();
     if (!name || !phone) { err.textContent = 'Please give your name and a phone number so we can call you back.'; err.hidden = false; return; }
     btn.disabled = true; btn.textContent = 'Sending…';
-    fetch('https://hooked416-private-property.hooked416.workers.dev/api/site-visit-request', {
+    fetch('https://app.coldstartsupply.ca/api/site-visit-request', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({

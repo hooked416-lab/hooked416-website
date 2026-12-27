@@ -10,7 +10,7 @@
    adds no tracking and stores nothing. */
 (function () {
   'use strict';
-  var API = 'https://hooked416-private-property.hooked416.workers.dev';
+  var API = 'https://app.coldstartsupply.ca';
   var PHONE = '416-301-0820';
 
   var FAQ = [

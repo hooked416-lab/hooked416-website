@@ -2,7 +2,7 @@
  const form=document.getElementById('driver-registration');if(!form)return;
  const status=document.getElementById('registration-status');
  const submit=document.getElementById('register-submit');
- const ENDPOINT='https://hooked416-private-property.hooked416.workers.dev/api/register';
+ const ENDPOINT='https://app.coldstartsupply.ca/api/register';
  // A licence PHOTO is downscaled in the browser before it is sent
  // (max 1600px, JPEG) so a multi-MB phone photo lands at a few
  // hundred KB — the same treatment the app gives job photos. A PDF

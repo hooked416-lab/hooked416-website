@@ -8,7 +8,7 @@
 // visitor's browser summary and the Toronto time, and the form
 // says so up front, with the real values filled in.
 (function () {
-  var ENDPOINT = 'https://hooked416-private-property.hooked416.workers.dev/api/website-report';
+  var ENDPOINT = 'https://app.coldstartsupply.ca/api/website-report';
 
   function browserSummary() {
     var s = navigator.userAgent || '';
