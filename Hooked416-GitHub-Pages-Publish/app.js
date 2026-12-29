@@ -305,12 +305,13 @@
 
   const form = $('#request-form');
   if (!form) return;
-  const fields = ['service', 'name', 'phone', 'location', 'vehicle', 'timing', 'destination', 'date', 'notes'];
+  const fields = ['service', 'name', 'phone', 'email', 'location', 'vehicle', 'timing', 'destination', 'date', 'notes', 'fax_number'];
   const controls = Object.fromEntries(fields.map(id => [id, document.getElementById(id)]));
-  let message = '';
+  const submitBtn = $('#prepare-request');
   const focusForm = () => {
     $('#request-preview').hidden = true;
     $('#form-status').textContent = '';
+    if (submitBtn) submitBtn.disabled = false;
   };
   function setService(value) {
     if ([...controls.service.options].some(o => o.value === value)) controls.service.value = value;
@@ -334,7 +335,7 @@
     controls.date.required = scheduled;
     if (!scheduled) controls.date.value = '';
   });
-  ['name', 'phone', 'location', 'vehicle'].forEach(id => controls[id].addEventListener('input', () => controls[id].setCustomValidity('')));
+  ['name', 'phone', 'email', 'location', 'vehicle'].forEach(id => controls[id].addEventListener('input', () => controls[id].setCustomValidity('')));
 
   $('#get-location')?.addEventListener('click', () => {
     const status = $('#location-status');
@@ -358,59 +359,47 @@
     }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 30000 });
   });
 
-  form.addEventListener('submit', event => {
+  form.addEventListener('submit', async (event) => {
     event.preventDefault();
     for (const id of ['name', 'location', 'vehicle']) {
       controls[id].setCustomValidity(controls[id].value.trim() ? '' : 'Please enter this detail.');
     }
     const digits = controls.phone.value.replace(/\D/g, '');
     controls.phone.setCustomValidity(digits.length >= 10 && digits.length <= 15 ? '' : 'Please enter a callback number with at least 10 digits.');
+    controls.email.setCustomValidity(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(controls.email.value.trim()) ? '' : 'Please enter the email your price quote should go to.');
     if (!form.reportValidity()) return;
     const val = (id) => controls[id].value.trim();
-    message = [
-      'Hello Hooked416, I would like to request assistance.',
-      '',
-      `Service: ${val('service')}`,
-      `Name: ${val('name')}`,
-      `Callback: ${val('phone')}`,
-      `Location: ${val('location')}`,
-      `Vehicle/equipment: ${val('vehicle')}`,
-      `Timing: ${val('timing')}${val('date') ? ' — ' + val('date') : ''}`,
-      val('destination') ? `Destination: ${val('destination')}` : '',
-      val('notes') ? `Details: ${val('notes')}` : '',
-      '',
-      'Please confirm availability, pricing and arrangements. Thank you.'
-    ].filter((line, i, arr) => line || i === 1 || i === arr.length - 2).join('\n');
-    $('#message-preview').textContent = message;
-    const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    $('#send-sms').href = `sms:+14163010820${ios ? '&' : '?'}body=${encodeURIComponent(message)}`;
-    $('#request-preview').hidden = false;
-    $('#copy-status').textContent = '';
-    $('#form-status').textContent = '';
-    $('#request-preview').scrollIntoView({behavior:'smooth',block:'center'});
-    $('#send-sms').focus({preventScroll:true});
+    const payload = {
+      service: val('service'), name: val('name'), phone: val('phone'), email: val('email'),
+      location: val('location'), vehicle: val('vehicle'), timing: val('timing'),
+      destination: val('destination'), date: val('date'), notes: val('notes'),
+      fax_number: controls.fax_number ? controls.fax_number.value : '',
+    };
+    if (submitBtn) submitBtn.disabled = true;
+    $('#form-status').textContent = 'Sending\u2026';
+    try {
+      const res = await fetch('https://app.coldstartsupply.ca/api/book/webform', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) throw new Error(data.error || 'send failed');
+      $('#done-text').textContent = `Thanks, ${val('name').split(' ')[0]} \u2014 your request is in. We'll email your price to ${val('email')}, then call you at ${val('phone')} to confirm. Need us sooner? Call 416-301-0820.`;
+      $('#copy-status').textContent = '';
+      $('#form-status').textContent = '';
+      $('#request-preview').hidden = false;
+      $('#request-preview').scrollIntoView({behavior:'smooth',block:'center'});
+      $('#edit-request').focus({preventScroll:true});
+    } catch {
+      $('#form-status').textContent = "That didn't go through \u2014 please try again, or call 416-301-0820 and we'll take your request by phone.";
+      if (submitBtn) submitBtn.disabled = false;
+    }
   });
   $('#edit-request').addEventListener('click', () => {
+    form.reset();
     focusForm();
     controls.service.focus();
-  });
-  $('#copy-request').addEventListener('click', async () => {
-    try {
-      if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(message);
-      else {
-        const textarea = document.createElement('textarea');
-        textarea.value = message;
-        textarea.style.cssText = 'position:fixed;opacity:0;pointer-events:none;';
-        document.body.append(textarea);
-        textarea.select();
-        const copied = document.execCommand('copy');
-        textarea.remove();
-        if (!copied) throw new Error('Copy unavailable');
-      }
-      $('#copy-status').textContent = 'Copied. Paste into your messaging app and send to 416-301-0820.';
-    } catch {
-      $('#copy-status').textContent = 'Copy is unavailable in this browser. Select the message above and copy it manually, or call 416-301-0820.';
-    }
   });
 })();
 
